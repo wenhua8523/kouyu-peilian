@@ -1,0 +1,45 @@
+name: SpeakingCoach
+options:
+  bundleIdPrefix: com.hao
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  SpeakingCoach:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: 口语陪练
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations: {}
+        NSMicrophoneUsageDescription: 口语陪练需要用麦克风听你跟读英语，才能判断读得对不对。声音只在本机识别，不会上传。
+        NSSpeechRecognitionUsageDescription: 口语陪练需要语音识别把你读的英语变成文字，和标准句对比打分。只在本机处理。
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hao.speaking
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Manual
+schemes:
+  SpeakingCoach:
+    build:
+      targets:
+        SpeakingCoach: all
+    run:
+      config: Debug
+    archive:
+      config: Release
